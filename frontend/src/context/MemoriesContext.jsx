@@ -51,6 +51,12 @@ function toBackend(m) {
   return body
 }
 
+// Adds new memories to the end of the list, skipping any we already have
+function mergeById(current, incoming) {
+  const seen = new Set(current.map((m) => m.id))
+  return [...current, ...incoming.filter((m) => !seen.has(m.id))]
+}
+
 // Some responses may come wrapped, so we got to unwrap them
 const unwrap = (data) => data?.memory ?? data
 

@@ -26,6 +26,9 @@ export default function Search() {
   const [hasNotes, setHasNotes] = useState(false)
   const [inText, setInText] = useState(true) // Search captions + the notes
   const [inPlaces, setInPlaces] = useState(true) // Search the place names
+  useEffect(() => {
+    if (!loading && hasMore) loadAll()
+  }, [loading, hasMore, loadAll])
 
   // The backend sends memories 20 at a time and we can only search waht ios loaded.
   // so once the first page is in, quietly load all the other pages as well.

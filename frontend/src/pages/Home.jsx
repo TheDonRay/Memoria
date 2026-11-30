@@ -2,10 +2,12 @@
 // LEFT: dotted globe with a yellow pin per memory, big place count, selected polaroid.
 // RIGHT: month-grouped list of memories + the "Add memory" button.
 
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SignedIn, SignedOut, UserButton, useAuth } from '@clerk/clerk-react'
 import { Lock, Plus } from 'lucide-react'
 import GlobePanel from '../components/GlobePanel'
+import MemoryGlobe from '../components/MemoryGlobe'
 import Navbar from '../components/Navbar'
 import Polaroid from '../components/Polaroid'
 import EmptyState from '../components/EmptyState'
@@ -43,8 +45,20 @@ export default function Home() {
   return (
     <div className="grid lg:h-screen lg:grid-cols-[1fr_460px]">
       {/* LEFT: the globe */}
-      <GlobePanel className="flex min-h-[680px]">
-        <Navbar variant="dark" bare showAccount={false} />
+      <GlobePanel
+        className="flex min-h-[680px]"
+        backdrop={
+          <MemoryGlobe
+            memories={list}
+            selectedId={featured?.id}
+            onSelect={setSelectedId}
+          />
+        }
+      >
+        {/* the panel lets the mouse through to the globe, so the links turn clicking back on */}
+        <div className="pointer-events-auto">
+          <Navbar variant="dark" bare showAccount={false} />
+        </div>
 
         <div className="mt-12 md:mt-16">
           <p className="font-mono text-[10px] uppercase tracking-wider text-print/60">
@@ -61,7 +75,7 @@ export default function Home() {
           {featured && (
             <Link
               to={hrefFor(featured)}
-              className="absolute bottom-4 right-0 block w-56 sm:right-6 md:w-72 lg:right-10"
+              className="pointer-events-auto absolute bottom-4 right-0 block w-56 sm:right-6 md:w-72 lg:right-10"
             >
               <Polaroid memory={featured} rotate={3} />
             </Link>
@@ -79,7 +93,7 @@ export default function Home() {
             remembered
           </span>
           <span className="ml-auto hidden pb-2 font-mono text-[10px] uppercase tracking-wider text-print/50 sm:block">
-            A personal atlas
+            ↔ Drag to wander
           </span>
         </div>
       </GlobePanel>

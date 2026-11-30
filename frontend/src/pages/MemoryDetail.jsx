@@ -7,6 +7,7 @@ import { Pencil } from 'lucide-react'
 import { useMemories } from '../context/MemoriesContext'
 import { formatCoords, formatDate } from '../lib/format'
 import Polaroid from '../components/Polaroid'
+import Loading from '../components/Loading'
 import EmptyState from '../components/EmptyState'
 import Loading from '../components/Loading'
 import ErrorMessage from '../components/ErrorMessage'
@@ -249,5 +250,6 @@ export default function MemoryDetail() {
         )}
       </div>
     </div>
-  )
+    )
+
 }

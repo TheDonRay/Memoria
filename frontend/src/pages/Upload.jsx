@@ -18,6 +18,7 @@ import { useMemories } from '../context/MemoriesContext'
 import { useApi } from '../lib/useApi'
 import { uploadToCloudinary } from '../lib/cloudinary'
 import Polaroid from '../components/Polaroid'
+import { formatCoords } from '../lib/format'
 // This shares the same style for the form fields so they all match
 import { inputClass, labelClass, primaryButton } from '../lib/styles'
 
@@ -170,7 +171,7 @@ export default function Upload() {
         One photo, a few words. Something to come back to.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-10 grid grid-cols-2 gap-16">
+      <form onSubmit={handleSubmit} className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
         {/* LEFT COLUMN: photo */}
         <div>
           <span className={labelClass}>Photo</span>
@@ -244,7 +245,7 @@ export default function Upload() {
             </div>
             <p className="mt-2 font-mono text-[11px] text-ink/50">
               {detected
-                ? `detected from photo: ${lat} N, ${lng} E`
+                ? `detected from photo: ${formatCoords(parseFloat(lat), parseFloat(lng))}`
                 : 'No GPS found in the photo. Add coordinates to get a pin on the globe.'}
             </p>
           </div>

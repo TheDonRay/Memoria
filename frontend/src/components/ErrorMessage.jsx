@@ -9,7 +9,7 @@ Props:
 
 import { primaryButton } from '../lib/styles'
 
-export default function ErrorMessag({
+export default function ErrorMessage({
     title = 'something went wrong.',
     message,
     onRetry,
