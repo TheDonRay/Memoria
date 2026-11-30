@@ -2,7 +2,7 @@
 // LEFT: dotted globe with a yellow pin per memory, big place count, selected polaroid.
 // RIGHT: month-grouped list of memories + the "Add memory" button.
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SignedIn, SignedOut, UserButton, useAuth } from '@clerk/clerk-react'
 import { Lock, Plus } from 'lucide-react'
@@ -26,6 +26,7 @@ const hrefFor = (m) =>
   isDemoId(m.id) && !DEMO_MODE ? '/login' : `/memory/${m.id}`
 
 export default function Home() {
+  const [selectedId, setSelectedId] = useState(null)
   const { memories, loading, error, hasMore, reload } = useMemories()
   const { isLoaded, isSignedIn } = useAuth()
   const firstName = useFirstName()
@@ -34,7 +35,7 @@ export default function Home() {
   // A real user with no memories sees an empty state instead, not example photos.
   const showSamples = DEMO_MODE || (isLoaded && !isSignedIn)
   const list = memories.length ? memories : showSamples ? demoMemories : []
-  const featured = list[0] ?? null
+  const featured = list.find((m) => m.id === selectedId) ?? list[0] ?? null
 
   // The "27 places remembered" counts difference places, not the photos
   const placeCount = new Set(list.map((m) => m.place)).size

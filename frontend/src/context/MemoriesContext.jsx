@@ -60,12 +60,6 @@ function mergeById(current, incoming) {
 // Some responses may come wrapped, so we got to unwrap them
 const unwrap = (data) => data?.memory ?? data
 
-// Adds new memories to the end of the list and skip any we already have
-function mergeById(current, incomning) {
-  const seen = new Set(current.map((m) => m.id))
-  return [...current, ...incomning.filter((m) => !seen.has(m.id))]
-}
-
 // PROVIDER: wraps the whole app and it is done in the main.jsx so every page can use the memories
 export function MemoriesProvider({children}) {
   // isLoaded: Clerk finished checking if someone is logged in
