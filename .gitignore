@@ -147,5 +147,11 @@ vite.config.ts.timestamp-*
 .vite/
 
 #regular SD drawings we made here  
-*.drawio 
+*.drawio  
 
+#test upload folder ignoring
+testuploads/
+ 
+
+#ignore QA folder reference 
+QA-Screens

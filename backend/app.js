@@ -1,7 +1,13 @@
 import express from "express";
 const app = express();
+import helmet from "helmet";
 import { clerkMiddleware } from "@clerk/express";
 import cors from "cors";
+import { globalLimiter } from "./middleware/ratelimit.middleware.js";
+import { notFoundHandler, errorHandler } from "./middleware/error.middleware.js";
+
+// security headers first (also removes X-Powered-By so we don't advertise Express)
+app.use(helmet());
 
 // allow the frontend to call the API (set CLIENT_URL in .env, defaults to Vite dev server)
 app.use(
@@ -12,8 +18,12 @@ app.use(
 );
 
 // json parser and clerk middleware
-app.use(express.json());
+// 10kb is plenty: images go straight to cloudinary, memories are only small JSON
+app.use(express.json({ limit: "10kb" }));
 app.use(clerkMiddleware());
+
+// one rate limit for every route (the stricter writeLimiter is added on the expensive routes themselves)
+app.use(globalLimiter);
 
 // import statements of routes
 import userInfoRoute from "./routes/userinfo.route.js";
@@ -33,5 +43,9 @@ app.get("/Welcome", (req, res) => {
 app.use("/api/v1", userInfoRoute);
 app.use("/api/v1", userMemories);
 app.use("/api/v1", uploadRoute);
+
+// these two stay last: no route matched → 404, anything that threw → error handler
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;

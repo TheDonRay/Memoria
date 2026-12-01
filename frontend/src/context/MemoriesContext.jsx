@@ -22,7 +22,9 @@ function fromBackend(m) {
   const [lng, lat] = m.location?.coordinates ?? []
   return {
     id: m._id,
-    imageUrl: m.imageUrl,
+    // the backend sends imageURL (capital URL, same as the schema), the pages use imageUrl
+    // keep the right side as m.imageURL: m.imageUrl is undefined and the photos stop showing
+    imageUrl: m.imageURL,
     place: m.placeName ?? 'Unknown Place',
     date: toDay(m.takenAt ?? m.createdAt),
     caption: m.caption ?? '',
