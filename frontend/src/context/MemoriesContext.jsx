@@ -117,6 +117,8 @@ export function MemoriesProvider({children}) {
       updateCursor(null)
       setError('')
       setLoadingMore(false)
+      // nothing to load for a logged-out visitor, otherwise loading stays true and Home spins forever
+      setLoading(false)
       return
     }
 

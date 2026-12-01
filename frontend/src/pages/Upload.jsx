@@ -22,6 +22,10 @@ import { formatCoords } from '../lib/format'
 // This shares the same style for the form fields so they all match
 import { inputClass, labelClass, primaryButton } from '../lib/styles'
 
+// one shared string for the upload stage: the progress bar only shows when stage matches it exactly,
+// and typing it twice by hand broke that before ('…' is one character, '...' is three dots)
+const UPLOADING_STAGE = 'Uploading photo…'
+
 export default function Upload() {
   const navigate = useNavigate()
   const { addMemory } = useMemories()
@@ -131,7 +135,7 @@ export default function Upload() {
       }
 
       try {
-        setStage('Uploading photo…')
+        setStage(UPLOADING_STAGE)
         uploaded = await uploadToCloudinary(file, signature, setProgress)
         uploadedRef.current = uploaded
       } catch (err) {
@@ -286,11 +290,11 @@ export default function Upload() {
           {/* what is happening while we save, plus a bar while the photo uploads */}
           {saving && (
             <div>
-              <p classname="font-mono text-xs text-ink/60">
+              <p className="font-mono text-xs text-ink/60">
                 {stage}
-                {stage === 'Uploading photo...' && ` ${progress}%`}
+                {stage === UPLOADING_STAGE && ` ${progress}%`}
               </p>
-              {stage === 'Uploading photo...' && (
+              {stage === UPLOADING_STAGE && (
                 <div className="mt-2 h-1.5 w-full bg-ink/10">
                   <div
                     className="h-full bg-teal transition-all"
