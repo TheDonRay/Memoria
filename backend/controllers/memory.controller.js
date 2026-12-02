@@ -245,7 +245,14 @@ export const updateMemoryController = async (req, res) => {
     }
     return res.status(200).json(updatedMemory);
   } catch (error) {
-    // CastError: invalid memory id or a field with the wrong type (e.g. takenAt: "not a date")
+    // CastError on _id means the url id isn't a valid MongoDB ObjectId (e.g. /memories/abc),
+    // same message as the get-one and delete routes instead of the raw mongoose text
+    if (error.name === "CastError" && error.path === "_id") {
+      return res.status(400).json({
+        error: "Invalid memory id",
+      });
+    }
+    // any other CastError: a field with the wrong type (e.g. takenAt: "not a date")
     // ValidationError: the update breaks a schema rule (e.g. a bad location)
     if (error.name === "CastError" || error.name === "ValidationError") {
       return res.status(400).json({

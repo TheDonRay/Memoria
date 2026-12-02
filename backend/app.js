@@ -6,6 +6,10 @@ import cors from "cors";
 import { globalLimiter } from "./middleware/ratelimit.middleware.js";
 import { notFoundHandler, errorHandler } from "./middleware/error.middleware.js";
 
+// Railway puts a proxy in front of the app: trust that one hop so req.ip is the real user's IP
+// (without this, the rate limiter sees the proxy's IP and every user shares one limit)
+app.set("trust proxy", 1);
+
 // security headers first (also removes X-Powered-By so we don't advertise Express)
 app.use(helmet());
 
