@@ -34,8 +34,8 @@ Final `app.js` order: `helmet → cors → express.json → clerkMiddleware → 
 
 ## 2. Small fixes and cleanup
 
-- [ ] `updateMemoryController`: an invalid id (`CastError` on `_id`) should return `"Invalid memory id"` like the other routes, not the raw mongoose message
-- [ ] `server.js`: exit with an error if `PORT` isn't set
+- [x] `updateMemoryController`: an invalid id (`CastError` on `_id`) should return `"Invalid memory id"` like the other routes, not the raw mongoose message
+- [x] ~~`server.js`: exit with an error if `PORT` isn't set~~ (skipped 2026-12-02, not needed)
 - [ ] `server.js`: graceful shutdown on `SIGINT`/`SIGTERM` (close the server, then `mongoose.connection.close()`)
 - [ ] Replace or add to `/Welcome` with a `GET /health` route (for the host to ping)
 - [ ] Remove unused dependencies (`nodemon`, `mongodb`): confirm they're unused first
@@ -59,8 +59,8 @@ Final `app.js` order: `helmet → cors → express.json → clerkMiddleware → 
 
 ## 5. Deployment
 
-- [ ] Pick a host (Render / Railway / Fly)
-- [ ] `app.set("trust proxy", 1)` so the rate limiter sees real user IPs behind the host's proxy
+- [x] Pick a host: Railway (backend) + Vercel (frontend), Clerk dev keys for now (no domain)
+- [x] `app.set("trust proxy", 1)` so the rate limiter sees real user IPs behind the host's proxy
 - [ ] Set the production env vars: `CLIENT_URL` = real frontend URL, Clerk **live** keys, Cloudinary, `URI`
 - [ ] Atlas: allow the host's IP in the network access list
 - [ ] Smoke test the deployed API: health, sign-in, upload, timeline, delete
